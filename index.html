@@ -6,7 +6,14 @@
       name="viewport"
       content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
     />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#0a1024" />
+    <!-- Decodify phone version: installable, fullscreen, landscape. -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Decodify" />
     <meta
       name="description"
       content="Decodify: a playable, hackable 2D platformer starter kit for the Decode December Online Preliminary Hackathon."
@@ -47,6 +54,48 @@
         image-rendering: pixelated;
       }
 
+      /* Phone held upright: ask for landscape (the game is 16:9). */
+      #rotate {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #0a1024;
+        color: #9ffcff;
+        text-align: center;
+        font-size: 18px;
+      }
+      #rotate .phone {
+        width: 46px;
+        height: 78px;
+        border: 4px solid #2de2e6;
+        border-radius: 10px;
+        animation: turn 1.6s ease-in-out infinite;
+      }
+      #rotate b {
+        color: #ffffff;
+        font-size: 22px;
+      }
+      @keyframes turn {
+        0%,
+        30% {
+          transform: rotate(0deg);
+        }
+        60%,
+        100% {
+          transform: rotate(-90deg);
+        }
+      }
+      @media (orientation: portrait) and (pointer: coarse) {
+        #rotate {
+          display: flex;
+        }
+      }
+
       #boot-error {
         position: fixed;
         inset: 0;
@@ -62,6 +111,11 @@
   </head>
   <body>
     <div id="game"></div>
+    <div id="rotate">
+      <div class="phone"></div>
+      <b>Rotate your phone</b>
+      <span>Decodify plays in landscape</span>
+    </div>
     <pre id="boot-error"></pre>
     <script type="module">
       import('./src/main.ts').catch((error) => {

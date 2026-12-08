@@ -14,11 +14,12 @@ export class TouchControls {
   constructor(private scene: Phaser.Scene) {
     scene.input.addPointer(3);
 
-    this.makeButton(76, GAME.HEIGHT - 76, 38, '◀', 'left');
-    this.makeButton(168, GAME.HEIGHT - 76, 38, '▶', 'right');
-    this.makeButton(GAME.WIDTH - 84, GAME.HEIGHT - 92, 46, '⤒', 'jump');
-    // Decodify: Overclock dash button.
-    this.makeButton(GAME.WIDTH - 190, GAME.HEIGHT - 66, 34, '»', 'dash');
+    // Decodify phone layout: thumbs in the corners, see-through so the
+    // floor stays readable. Dash sits next to jump for jump+dash combos.
+    this.makeButton(62, GAME.HEIGHT - 62, 40, '◀', 'left');
+    this.makeButton(156, GAME.HEIGHT - 62, 40, '▶', 'right');
+    this.makeButton(GAME.WIDTH - 66, GAME.HEIGHT - 70, 46, '⤒', 'jump');
+    this.makeButton(GAME.WIDTH - 166, GAME.HEIGHT - 50, 34, '»', 'dash');
   }
 
   private makeButton(
@@ -29,8 +30,8 @@ export class TouchControls {
     action: 'left' | 'right' | 'jump' | 'dash',
   ): void {
     const circle = this.scene.add
-      .circle(x, y, radius, 0xffffff, 0.16)
-      .setStrokeStyle(2, 0xffffff, 0.35)
+      .circle(x, y, radius, 0xffffff, 0.1)
+      .setStrokeStyle(2, 0xffffff, 0.3)
       .setScrollFactor(0)
       .setDepth(DEPTH.hud)
       .setInteractive({ useHandCursor: false });
@@ -47,7 +48,7 @@ export class TouchControls {
 
     const press = (down: boolean) => {
       input.setTouch(action, down);
-      circle.setFillStyle(0xffffff, down ? 0.34 : 0.16);
+      circle.setFillStyle(0xffffff, down ? 0.32 : 0.1);
     };
 
     circle.on('pointerdown', () => press(true));

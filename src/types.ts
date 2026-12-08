@@ -96,6 +96,8 @@ export interface GameEvents {
   'player:died': { cause: DeathCause; deaths: number };
   'ai:status': { online: boolean };
   'oracle:say': { text: string; source: 'ai' | 'offline' };
+  /** Phone HUD hint button (same as pressing H). */
+  'hint:request': Record<string, never>;
   'tuning:changed': { key: string; value: number };
 }
 

@@ -49,7 +49,18 @@ Open the printed URL, press **Enter** (title) and **Enter** again (level select)
 | Level Select: unlock all levels (judge shortcut, kept) | `U`                                        |
 | Title: erase saved progress                            | `R` twice                                  |
 
-Touch devices get on-screen buttons, including a new **»** dash button.
+### Phone version (new)
+
+Open the same URL on a phone (or use the Netlify link) and hold it **sideways**:
+
+- On-screen **◀ ▶** move, **⤒** jump and **»** dash buttons (see-through, so the floor stays readable).
+- Top-right round buttons: **💡** AI hint (same as `H`), **🔊/🔇** sound, **⛶** fullscreen.
+- The first tap on the title screen goes **fullscreen** and locks **landscape** where the browser allows it.
+- Holding the phone upright shows a **"Rotate your phone"** screen instead of a tiny game.
+- Level cards, the Glitch Sector button, Pause buttons and the **Assist / sound** line are all tappable.
+- **Installable:** "Add to Home Screen" opens Decodify as a fullscreen landscape app with its own icon (`public/manifest.webmanifest`).
+
+Code: `src/systems/Device.ts`, `src/ui/TouchControls.ts`, `src/scenes/HudScene.ts`, `index.html`.
 
 ---
 
@@ -88,6 +99,7 @@ Every new level has **3 hidden Data Shards**, a par time, a lore line, designer 
 - **Juice:** hit-stop on stomps, landing dust and squash, dash after-images, floating score and "DECRYPTED" text, camera shake on hits, gates and dashes, a gold glow while a dash is banked, rank stamp animation.
 - **HUD:** second stats row with a **speedrun timer**, shards `x/3`, keys, a dash-ready indicator, crash counter and AI status chip, plus a SYS-ORACLE message panel.
 - **Progression:** result screen with time, crashes, shards and an **S/A/B/C rank** (par time, crashes, shards). Best time and most shards are saved per level and shown on Level Select. **+1 life every 50 coins**.
+- **Phone version:** touch controls, hint/sound/fullscreen buttons, rotate screen, installable home-screen app (see Controls).
 - **Accessibility and flow:** **Assist mode** (infinite lives, `T` in Pause, saved), dash touch button, ↑/↓ navigation between world rows, a redesigned Level Select with both worlds, springs that always give the full launch, and toasts moved off the play area.
 
 ### Tests (Technical Execution)

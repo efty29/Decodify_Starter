@@ -148,6 +148,8 @@ export class GameScene extends Phaser.Scene {
     bus.emit('keys:changed', { keys: gameState.keys });
 
     this.bindKeys();
+    const offHint = bus.on('hint:request', () => this.requestHint(true));
+    this.events.once('shutdown', offHint);
     this.wakeOracles();
     if (respawn && HINT_AT.has(gameState.deaths)) this.requestHint(false);
 

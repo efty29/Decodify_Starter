@@ -58,15 +58,23 @@ export class PauseScene extends Phaser.Scene {
         `T  Assist mode (infinite lives): ${gameState.assist ? 'ON' : 'OFF'}      M  sound: ${sfx.muted ? 'OFF' : 'ON'}`,
       );
     refresh();
-    this.input.keyboard?.on('keydown-T', () => {
+    const toggleAssist = () => {
       gameState.toggleAssist();
       bus.emit('lives:changed', { lives: gameState.lives });
       refresh();
-    });
-    this.input.keyboard?.on('keydown-M', () => {
+    };
+    const toggleSound = () => {
       sfx.toggleMute();
       refresh();
-    });
+    };
+    this.input.keyboard?.on('keydown-T', toggleAssist);
+    this.input.keyboard?.on('keydown-M', toggleSound);
+    // Phone: tap the left half of the line for assist, the right half for sound.
+    assist
+      .setInteractive({ useHandCursor: true })
+      .on('pointerup', (pointer: Phaser.Input.Pointer) =>
+        pointer.x < GAME.WIDTH / 2 + 120 ? toggleAssist() : toggleSound(),
+      );
 
     this.add
       .text(

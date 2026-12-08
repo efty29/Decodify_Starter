@@ -8,6 +8,7 @@ import { createGameTextures } from '@/core/textures';
 import { createDecodifyTextures } from '@/content/art';
 import { probeAi } from '@/ai/oracle';
 import { sfx } from '@/systems/Sfx';
+import { enterFullscreen, isTouchDevice } from '@/systems/Device';
 import { PLAYER_SPEC } from '@/content/player';
 import { save } from '@/systems/SaveManager';
 
@@ -155,7 +156,11 @@ export class TitleScene extends Phaser.Scene {
 
     this.input.keyboard?.on('keydown-ENTER', () => this.play());
     this.input.keyboard?.on('keydown-SPACE', () => this.play());
-    this.input.once('pointerdown', () => this.play());
+    // Phones: start on pointerup (a valid gesture for fullscreen + landscape lock).
+    this.input.once('pointerup', () => {
+      if (isTouchDevice()) enterFullscreen(this);
+      this.play();
+    });
     this.input.keyboard?.on('keydown-R', () => this.resetProgress());
   }
 

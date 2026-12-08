@@ -7,6 +7,8 @@ import { aiOnline } from '@/ai/oracle';
 import { ART } from '@/content/art';
 import { formatTime, gameState } from '@/systems/GameState';
 import { TouchControls } from '@/ui/TouchControls';
+import { isTouchDevice, toggleFullscreen } from '@/systems/Device';
+import { sfx } from '@/systems/Sfx';
 
 /**
  * Heads-up display, running as a parallel scene above the game.
@@ -135,8 +137,9 @@ export class HudScene extends Phaser.Scene {
       this.time.delayedCall(400, () => this.showToast(level.hint ?? ''));
     }
 
-    if (typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches) {
+    if (isTouchDevice()) {
       this.touch = new TouchControls(this);
+      this.buildPhoneButtons();
     }
 
     this.events.once('shutdown', () => {
@@ -232,10 +235,37 @@ export class HudScene extends Phaser.Scene {
     }
   }
 
+  /** Phone: round buttons for AI hint, sound and fullscreen (no keyboard). */
+  private buildPhoneButtons(): void {
+    const make = (x: number, glyph: string, onTap: () => void) => {
+      const ring = this.add
+        .circle(x, 112, 21, 0x0b1220, 0.75)
+        .setStrokeStyle(2, 0x7ef2d0, 0.8)
+        .setDepth(DEPTH.hud)
+        .setInteractive({ useHandCursor: true });
+      const label = this.add
+        .text(x, 112, glyph, { fontFamily: GAME.FONT, fontSize: '18px', color: '#ffffff' })
+        .setOrigin(0.5)
+        .setDepth(DEPTH.hud);
+      ring.on('pointerup', () => {
+        this.tweens.add({ targets: [ring, label], scale: 1.2, duration: 70, yoyo: true });
+        onTap();
+      });
+      return label;
+    };
+    make(GAME.WIDTH - 34, '💡', () => bus.emit('hint:request', {}));
+    const sound = make(GAME.WIDTH - 84, sfx.muted ? '🔇' : '🔊', () => {
+      const muted = sfx.toggleMute();
+      sound.setText(muted ? '🔇' : '🔊');
+    });
+    make(GAME.WIDTH - 134, '⛶', () => toggleFullscreen(this));
+  }
+
   private refreshAiChip(source?: 'ai' | 'offline'): void {
     const on = source ? source === 'ai' : aiOnline();
+    const hintKey = isTouchDevice() ? 'tap 💡 for a hint' : '[H] hint';
     this.aiChip
-      .setText(on ? 'AI ● ONLINE  [H] hint' : 'AI ○ OFFLINE  [H] hint')
+      .setText(on ? `AI ● ONLINE  ${hintKey}` : `AI ○ OFFLINE  ${hintKey}`)
       .setColor(on ? '#7ef2d0' : '#9fb4cc');
   }
 
