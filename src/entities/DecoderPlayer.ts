@@ -6,7 +6,7 @@ import { input } from '@/systems/InputManager';
 import { sfx } from '@/systems/Sfx';
 
 /** Minimum time between two dashes, even on the ground. */
-const DASH_COOLDOWN_MS = 380;
+const DASH_COOLDOWN_MS = 220;
 
 /**
  * Dex, the Decodify hero: the starter controller plus an **Overclock dash**.
