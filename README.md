@@ -2,6 +2,8 @@
 
 **Decodify** is a 2D Phaser 3 + TypeScript platformer built for the **Decode December: Online Preliminary Hackathon 2026**, starting from the official Decodify starter.
 
+**Team:** 404 Solver
+
 > Dex, a small decoder bot, wakes up in the last analog meadow and finds that the world beyond has been corrupted into **The Glitch Grid**: bridges made of flickering bits, red firewalls, angry packets and buggy code. Dex has to repair three sectors and reach the Kernel uplink. A terminal AI called **SYS-ORACLE** watches the crash log and helps along the way.
 
 |                      |                                                                                                        |
