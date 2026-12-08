@@ -27,9 +27,10 @@ export class TuningPanel {
 
   constructor(private scene: Phaser.Scene) {
     const width = 460;
-    const height = 410;
+    // Decodify: two extra rows (dash) and sits below the two-row HUD.
+    const height = 438;
     const x = GAME.WIDTH - width / 2 - 16;
-    const y = height / 2 + 16;
+    const y = height / 2 + 86;
 
     const bg = scene.add
       .rectangle(0, 0, width, height, 0x0b1220, 0.9)
@@ -39,7 +40,7 @@ export class TuningPanel {
       fontFamily: GAME.MONO,
       fontSize: '12px',
       color: '#dbe7ff',
-      lineSpacing: 4,
+      lineSpacing: 3,
     });
 
     this.container = scene.add

@@ -21,5 +21,14 @@ export default defineConfig({
     timeout: 180_000,
     reuseExistingServer: false,
   },
-  projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        // Optional: point at an installed Chrome instead of downloading one.
+        launchOptions: process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {},
+      },
+    },
+  ],
 });

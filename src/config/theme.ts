@@ -29,6 +29,26 @@ export const THEMES: Record<ThemeName, Theme> = {
     cloud: 0xf0b8a8,
     accent: 0xe38f5c,
   },
+  // Decodify: World 2, "The Glitch Grid". Neon circuit boards over a dark net.
+  grid: {
+    sky: 0x0a1024,
+    hillFar: 0x14234a,
+    hillNear: 0x1c3566,
+    cloud: 0x2de2e6,
+    accent: 0x2de2e6,
+    tiles: { top: 'tile-circuit-top', fill: 'tile-circuit', oneway: 'tile-circuit-oneway' },
+    digital: true,
+  },
+  // Decodify: the corrupted kernel. Same circuitry, hot magenta warning light.
+  core: {
+    sky: 0x1a0717,
+    hillFar: 0x3a0f33,
+    hillNear: 0x561548,
+    cloud: 0xff4fa3,
+    accent: 0xff4fa3,
+    tiles: { top: 'tile-core-top', fill: 'tile-core', oneway: 'tile-circuit-oneway' },
+    digital: true,
+  },
 };
 
 export function resolveTheme(name?: string): Theme {

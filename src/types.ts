@@ -47,9 +47,15 @@ export interface LevelDef {
   objects?: SpawnSpec[];
   /** Short line shown when the level starts. */
   hint?: string;
+  /** Decodify: target time in seconds used for the S/A/B/C rank. */
+  parTime?: number;
+  /** Decodify: offline adaptive tips, shown after repeated deaths. */
+  tips?: string[];
+  /** Decodify: one-line lore for the level-select card and the Oracle prompt. */
+  lore?: string;
 }
 
-export type ThemeName = 'meadow' | 'cave' | 'dusk';
+export type ThemeName = 'meadow' | 'cave' | 'dusk' | 'grid' | 'core';
 
 /** Theme colours + which tile textures to draw. */
 export interface Theme {
@@ -58,7 +64,14 @@ export interface Theme {
   hillNear: number;
   cloud: number;
   accent: number;
+  /** Optional tile texture keys (Decodify circuit tiles). Defaults to grass/dirt. */
+  tiles?: { top: string; fill: string; oneway: string };
+  /** Draw a neon grid + data rain backdrop instead of hills. */
+  digital?: boolean;
 }
+
+/** Why the player died; drives adaptive hints. */
+export type DeathCause = 'spike' | 'fall' | 'enemy' | 'crush';
 
 /** Payloads for the global event bus. Add your own events here. */
 export interface GameEvents {
@@ -76,6 +89,13 @@ export interface GameEvents {
   'level:complete': { levelId: string; coins: number; score: number; lives: number };
   'game:over': { levelId: string; coins: number; score: number };
   toast: { text: string };
+  'shards:changed': { shards: number; total: number };
+  'keys:changed': { keys: number };
+  'dash:changed': { ready: boolean };
+  'checkpoint:reached': { x: number; y: number };
+  'player:died': { cause: DeathCause; deaths: number };
+  'ai:status': { online: boolean };
+  'oracle:say': { text: string; source: 'ai' | 'offline' };
   'tuning:changed': { key: string; value: number };
 }
 
@@ -86,4 +106,10 @@ export interface RunResult {
   coins: number;
   score: number;
   lives: number;
+  /** Decodify run stats (optional so older callers still type-check). */
+  timeMs?: number;
+  deaths?: number;
+  shards?: number;
+  shardsTotal?: number;
+  rank?: string;
 }

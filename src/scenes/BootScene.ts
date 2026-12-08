@@ -5,6 +5,9 @@ import { resolveTheme } from '@/config/theme';
 import { registerAnimations } from '@/core/animations';
 import { createBackground } from '@/core/background';
 import { createGameTextures } from '@/core/textures';
+import { createDecodifyTextures } from '@/content/art';
+import { probeAi } from '@/ai/oracle';
+import { sfx } from '@/systems/Sfx';
 import { PLAYER_SPEC } from '@/content/player';
 import { save } from '@/systems/SaveManager';
 
@@ -22,6 +25,9 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     loadTuningOverrides();
     createGameTextures(this);
+    createDecodifyTextures(this);
+    // Fire-and-forget: find out early whether an AI gateway is reachable.
+    void probeAi();
     this.scene.start(SCENES.PRELOAD);
   }
 }
@@ -81,7 +87,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
-    const theme = resolveTheme('meadow');
+    const theme = resolveTheme('grid');
     createBackground(this, theme, GAME.WIDTH);
 
     const centerX = GAME.WIDTH / 2;
@@ -96,13 +102,13 @@ export class TitleScene extends Phaser.Scene {
         strokeThickness: 10,
       })
       .setOrigin(0.5)
-      .setShadow(0, 6, '#00000055', 12);
+      .setShadow(0, 0, '#2de2e6', 18);
 
     this.add
-      .text(centerX, 214, 'a platformer starter kit', {
+      .text(centerX, 214, 'repair the corrupted grid, one bit at a time', {
         fontFamily: GAME.FONT,
         fontSize: '20px',
-        color: '#eaf3ff',
+        color: '#9ffcff',
       })
       .setOrigin(0.5);
 
@@ -130,7 +136,7 @@ export class TitleScene extends Phaser.Scene {
       .text(
         centerX,
         444,
-        'A / D or ← →   move        SPACE   jump        ESC   pause        ~   tuning',
+        'A/D ← →  move     SPACE  jump     SHIFT/X  dash     H  AI hint     M  mute     ESC  pause',
         {
           fontFamily: GAME.MONO,
           fontSize: '13px',
@@ -140,7 +146,7 @@ export class TitleScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.footer = this.add
-      .text(centerX, GAME.HEIGHT - 28, 'Workshop build 0.1   ·   R resets saved progress', {
+      .text(centerX, GAME.HEIGHT - 28, 'Decode December 2026 build   ·   R resets saved progress', {
         fontFamily: GAME.MONO,
         fontSize: '12px',
         color: '#c9d6e8',
@@ -154,6 +160,7 @@ export class TitleScene extends Phaser.Scene {
   }
 
   private play(): void {
+    sfx.play('select');
     this.scene.start(SCENES.LEVEL_SELECT);
   }
 
@@ -163,7 +170,9 @@ export class TitleScene extends Phaser.Scene {
       this.footer.setText('Press R again to erase saved progress').setColor('#ffb4b4');
       this.time.delayedCall(2500, () => {
         this.resetArmed = false;
-        this.footer.setText('Workshop build 0.1   ·   R resets saved progress').setColor('#c9d6e8');
+        this.footer
+          .setText('Decode December 2026 build   ·   R resets saved progress')
+          .setColor('#c9d6e8');
       });
       return;
     }

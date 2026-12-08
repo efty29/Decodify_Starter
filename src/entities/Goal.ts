@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import { DEPTH, GAME } from '@/config/game';
+import { resolveTheme } from '@/config/theme';
+import { ART } from '@/content/art';
 import { TEX } from '@/core/textures';
 import type { GameScene } from '@/scenes/GameScene';
 
@@ -11,7 +13,8 @@ export class Goal extends Phaser.Physics.Arcade.Image {
   declare body: Phaser.Physics.Arcade.StaticBody;
 
   constructor(scene: GameScene, x: number, y: number) {
-    super(scene, x, y, TEX.goal);
+    // Decodify: digital worlds end at a data uplink instead of a flag.
+    super(scene, x, y, resolveTheme(scene.levelDef?.theme).digital ? ART.uplink : TEX.goal);
     this.setOrigin(0.5, 1);
     this.y = y + GAME.TILE_SIZE / 2;
     this.setDepth(DEPTH.items);

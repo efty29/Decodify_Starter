@@ -1,4 +1,11 @@
-import { registerEntity } from '@/core/Registry';
+import { registerEntity, type EntityFactory } from '@/core/Registry';
+import { BitBlock } from '@/entities/grid/BitBlock';
+import { FirewallGate } from '@/entities/grid/FirewallGate';
+import { GlitchBug } from '@/entities/grid/GlitchBug';
+import { Oracle } from '@/entities/grid/Oracle';
+import { PacketHopper } from '@/entities/grid/PacketHopper';
+import { Pickup, SaveNode } from '@/entities/grid/Pickups';
+import { gameState } from '@/systems/GameState';
 import { Coin } from '@/entities/Coin';
 import { Goal } from '@/entities/Goal';
 import { MovingPlatform } from '@/entities/MovingPlatform';
@@ -46,6 +53,82 @@ registerEntity('npc.keeper', (scene, spec) => {
 });
 
 /* ------------------------------------------------- PARTICIPANT ZONE ___ */
+
+/*
+ * ===== DECODIFY: "The Glitch Grid" content =====
+ * Every type below is original to this entry. See README.md for the list.
+ */
+
+const spawnId = (prefix: string, spec: { x: number; y: number }) => `${prefix}@${spec.x},${spec.y}`;
+
+/** Bit-Flip Block: `{ "type": "block.bit", "w": 3, "phase": 1, "period": 2400 }` */
+registerEntity('block.bit', (scene, spec) => {
+  return new BitBlock(scene, spec.x, spec.y, {
+    w: Math.max(1, Math.round(Number(spec.w ?? 1))),
+    phase: Number(spec.phase ?? 1) === 0 ? 0 : 1,
+    period: Math.max(600, Number(spec.period ?? 2400)),
+  });
+});
+
+/** Firewall Gate: `{ "type": "gate.firewall", "h": 3 }` (needs a Cipher Key). */
+registerEntity('gate.firewall', (scene, spec) => {
+  const id = spawnId('gate', spec);
+  const gate = new FirewallGate(scene, spec.x, spec.y, Math.max(1, Number(spec.h ?? 3)), id);
+  if (gameState.checkpoint?.openedGates.includes(id)) gate.unlock(true);
+  return gate;
+});
+
+/** Pickups that must not respawn after a save node: keys and shards. */
+const oneOff = (kind: 'key' | 'shard', prefix: string): EntityFactory => {
+  return (scene, spec) => {
+    const id = spawnId(prefix, spec);
+    const pickup = new Pickup(scene, spec.x, spec.y, kind, id);
+    if (gameState.taken.has(id)) pickup.destroy();
+    return pickup;
+  };
+};
+registerEntity('key.cipher', oneOff('key', 'key'));
+registerEntity('shard', oneOff('shard', 'shard'));
+
+/** Overclock Orb: refills the dash in mid-air, respawns after ~2 s. */
+registerEntity('orb.overclock', (scene, spec) => {
+  return new Pickup(scene, spec.x, spec.y, 'orb', spawnId('orb', spec));
+});
+
+/** Save Node checkpoint. */
+registerEntity('checkpoint', (scene, spec) => {
+  const lit =
+    !!gameState.checkpoint &&
+    Math.abs(gameState.checkpoint.x - spec.x) < 1 &&
+    gameState.checkpoint.levelId === scene.levelDef.id;
+  return new SaveNode(scene, spec.x, spec.y, lit);
+});
+
+/** Glitch Bug: flying, dashable. `rangeX`, `rangeY` in tiles, `speed` multiplier. */
+registerEntity('enemy.bug', (scene, spec) => {
+  return new GlitchBug(
+    scene,
+    spec.x,
+    spec.y,
+    Number(spec.rangeX ?? 3),
+    Number(spec.rangeY ?? 1),
+    Number(spec.speed ?? 1),
+  );
+});
+
+/** Packet Hopper: leaps at the player. */
+registerEntity('enemy.hopper', (scene, spec) => new PacketHopper(scene, spec.x, spec.y));
+
+/** SYS-ORACLE: AI-voiced guide with offline lines from JSON. */
+registerEntity('npc.oracle', (scene, spec) => {
+  return new Oracle(
+    scene,
+    spec.x,
+    spec.y,
+    String(spec.name ?? 'SYS-ORACLE'),
+    Array.isArray(spec.lines) ? spec.lines.map(String) : [],
+  );
+});
 
 // TODO(workshop): register your NPC here (challenge 1).
 // TODO(workshop): register your enemy here (challenge 2).

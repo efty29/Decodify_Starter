@@ -40,9 +40,9 @@
       "y": 14,
       "name": "Keeper",
       "lines": [
-        "Welcome to the workshop!",
-        "Open src/content/index.ts to add your own rules.",
-        "The spring over there is very proud of itself."
+        "Welcome back, Dex. Something is glitching past the meadow.",
+        "The spring over there is very proud of itself. Use it to climb.",
+        "Beyond the flag lies the Glitch Grid. Bring your dash."
       ]
     },
     {
@@ -218,5 +218,6 @@
       "x": 69,
       "y": 14
     }
-  ]
+  ],
+  "lore": "The last analog workshop before the corruption begins."
 }

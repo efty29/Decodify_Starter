@@ -312,9 +312,10 @@ function drawWalker(ctx: Ctx): void {
 
 function drawHero(ctx: Ctx): void {
   const ink = '#241a12';
-  const body = '#f7a83c';
-  const bodyDark = '#d9842a';
-  const scarf = '#ef476f';
+  // Decodify: "Dex", a teal decoder bot with a gold data cable for a scarf.
+  const body = '#38d6c5';
+  const bodyDark = '#1f9e93';
+  const scarf = '#ffd166';
   const shoe = '#2c2f3a';
 
   const drawFrame = (index: number) => {

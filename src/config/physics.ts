@@ -46,6 +46,11 @@ export const TUNING = {
   knockbackX: 210,
   /** Vertical knockback when hit, px/s. */
   knockbackY: 300,
+
+  /** Decodify: Overclock dash speed, px/s. */
+  dashSpeed: 640,
+  /** Decodify: Overclock dash duration, ms. */
+  dashMs: 160,
 };
 
 export type TuningKey = keyof typeof TUNING;
@@ -82,6 +87,8 @@ export const TUNING_META: Record<TuningKey, TuningMeta> = {
   invulnMs: { label: 'invuln time (ms)', step: 100, min: 0, max: 4000 },
   knockbackX: { label: 'knockback x', step: 10, min: 0, max: 800 },
   knockbackY: { label: 'knockback y', step: 10, min: 0, max: 800 },
+  dashSpeed: { label: 'dash speed', step: 20, min: 200, max: 1200, note: 'Overclock dash' },
+  dashMs: { label: 'dash time (ms)', step: 10, min: 60, max: 400 },
 };
 
 export const TUNING_KEYS = Object.keys(TUNING_META) as TuningKey[];
